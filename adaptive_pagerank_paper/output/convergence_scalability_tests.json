@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "node_sizes": [
+      10,
+      50,
+      250,
+      1000,
+      2500,
+      5000
+    ],
+    "regimes": [
+      {
+        "name": "sparse",
+        "target_density": 0.05
+      },
+      {
+        "name": "dense",
+        "target_density": 0.65
+      }
+    ],
+    "num_seeds": 10,
+    "max_loops": 200,
+    "vector_delta": 1e-06
+  },
+  "summary": [
+    {
+      "summary_line": "[SPARSE | N=  10] rho=0.044 | alpha=0.849 | Iter: Std=12.8 vs Adp=12.8 (+0.0%) | Time: Std=0.04ms vs Adp=0.04ms",
+      "regime": "sparse",
+      "n": 10,
+      "rho": 0.044,
+      "alpha": 0.849,
+      "iter_std": 12.8,
+      "iter_adp": 12.8,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 0.04,
+      "time_adp_ms": 0.04
+    },
+    {
+      "summary_line": "[SPARSE | N=  50] rho=0.050 | alpha=0.848 | Iter: Std=26.8 vs Adp=26.8 (+0.0%) | Time: Std=0.11ms vs Adp=0.11ms",
+      "regime": "sparse",
+      "n": 50,
+      "rho": 0.05,
+      "alpha": 0.848,
+      "iter_std": 26.8,
+      "iter_adp": 26.8,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 0.11,
+      "time_adp_ms": 0.11
+    },
+    {
+      "summary_line": "[SPARSE | N= 250] rho=0.050 | alpha=0.848 | Iter: Std=11.0 vs Adp=11.0 (+0.0%) | Time: Std=0.24ms vs Adp=0.23ms",
+      "regime": "sparse",
+      "n": 250,
+      "rho": 0.05,
+      "alpha": 0.848,
+      "iter_std": 11.0,
+      "iter_adp": 11.0,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 0.24,
+      "time_adp_ms": 0.23
+    },
+    {
+      "summary_line": "[SPARSE | N=1000] rho=0.050 | alpha=0.848 | Iter: Std=7.0 vs Adp=7.0 (+0.0%) | Time: Std=1.81ms vs Adp=1.70ms",
+      "regime": "sparse",
+      "n": 1000,
+      "rho": 0.05,
+      "alpha": 0.848,
+      "iter_std": 7.0,
+      "iter_adp": 7.0,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 1.81,
+      "time_adp_ms": 1.7
+    },
+    {
+      "summary_line": "[SPARSE | N=2500] rho=0.050 | alpha=0.848 | Iter: Std=6.0 vs Adp=6.0 (+0.0%) | Time: Std=12.40ms vs Adp=11.49ms",
+      "regime": "sparse",
+      "n": 2500,
+      "rho": 0.05,
+      "alpha": 0.848,
+      "iter_std": 6.0,
+      "iter_adp": 6.0,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 12.4,
+      "time_adp_ms": 11.49
+    },
+    {
+      "summary_line": "[SPARSE | N=5000] rho=0.050 | alpha=0.848 | Iter: Std=5.0 vs Adp=5.0 (+0.0%) | Time: Std=45.76ms vs Adp=42.01ms",
+      "regime": "sparse",
+      "n": 5000,
+      "rho": 0.05,
+      "alpha": 0.848,
+      "iter_std": 5.0,
+      "iter_adp": 5.0,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 45.76,
+      "time_adp_ms": 42.01
+    },
+    {
+      "summary_line": "[DENSE  | N=  10] rho=0.644 | alpha=0.553 | Iter: Std=11.9 vs Adp=8.6 (+27.7%) | Time: Std=0.03ms vs Adp=0.03ms",
+      "regime": "dense",
+      "n": 10,
+      "rho": 0.644,
+      "alpha": 0.553,
+      "iter_std": 11.9,
+      "iter_adp": 8.6,
+      "iter_reduction": "+27.7%",
+      "time_std_ms": 0.03,
+      "time_adp_ms": 0.03
+    },
+    {
+      "summary_line": "[DENSE  | N=  50] rho=0.650 | alpha=0.550 | Iter: Std=7.0 vs Adp=6.0 (+14.3%) | Time: Std=0.05ms vs Adp=0.05ms",
+      "regime": "dense",
+      "n": 50,
+      "rho": 0.65,
+      "alpha": 0.55,
+      "iter_std": 7.0,
+      "iter_adp": 6.0,
+      "iter_reduction": "+14.3%",
+      "time_std_ms": 0.05,
+      "time_adp_ms": 0.05
+    },
+    {
+      "summary_line": "[DENSE  | N= 250] rho=0.650 | alpha=0.550 | Iter: Std=5.0 vs Adp=4.4 (+12.0%) | Time: Std=0.20ms vs Adp=0.20ms",
+      "regime": "dense",
+      "n": 250,
+      "rho": 0.65,
+      "alpha": 0.55,
+      "iter_std": 5.0,
+      "iter_adp": 4.4,
+      "iter_reduction": "+12.0%",
+      "time_std_ms": 0.2,
+      "time_adp_ms": 0.2
+    },
+    {
+      "summary_line": "[DENSE  | N=1000] rho=0.650 | alpha=0.550 | Iter: Std=4.0 vs Adp=4.0 (+0.0%) | Time: Std=1.65ms vs Adp=1.72ms",
+      "regime": "dense",
+      "n": 1000,
+      "rho": 0.65,
+      "alpha": 0.55,
+      "iter_std": 4.0,
+      "iter_adp": 4.0,
+      "iter_reduction": "+0.0%",
+      "time_std_ms": 1.65,
+      "time_adp_ms": 1.72
+    },
+    {
+      "summary_line": "[DENSE  | N=2500] rho=0.650 | alpha=0.550 | Iter: Std=4.0 vs Adp=3.0 (+25.0%) | Time: Std=9.64ms vs Adp=9.42ms",
+      "regime": "dense",
+      "n": 2500,
+      "rho": 0.65,
+      "alpha": 0.55,
+      "iter_std": 4.0,
+      "iter_adp": 3.0,
+      "iter_reduction": "+25.0%",
+      "time_std_ms": 9.64,
+      "time_adp_ms": 9.42
+    },
+    {
+      "summary_line": "[DENSE  | N=5000] rho=0.650 | alpha=0.550 | Iter: Std=4.0 vs Adp=3.0 (+25.0%) | Time: Std=37.77ms vs Adp=36.00ms",
+      "regime": "dense",
+      "n": 5000,
+      "rho": 0.65,
+      "alpha": 0.55,
+      "iter_std": 4.0,
+      "iter_adp": 3.0,
+      "iter_reduction": "+25.0%",
+      "time_std_ms": 37.77,
+      "time_adp_ms": 36.0
+    }
+  ]
+}

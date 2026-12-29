@@ -1,0 +1,100 @@
+{
+  "dataset_metadata": {
+    "dataset": "FC Barcelona La Liga 2010/2011 (StatsBomb Open Data)",
+    "competition_id": 11,
+    "season_id": 22,
+    "total_team_graphs": 33,
+    "observed_density_range": [
+      0.482,
+      0.7
+    ],
+    "observed_density_mean_std": "0.604 ± 0.056",
+    "adaptive_alpha_range": [
+      0.529,
+      0.694
+    ]
+  },
+  "barcelona_dense_corpus_results": {
+    "Static PageRank (alpha=0.85)": {
+      "summary_line": "Top-1:  84.8% | P@3:  80.8% | NDCG@3: 0.952 | Spearman: 0.862 ± 0.074 | Kendall: 0.738 | p=1.0000",
+      "top1_pct": 84.8,
+      "p_at_3_pct": 80.8,
+      "ndcg_at_3": 0.952,
+      "spearman": "0.862 ± 0.074",
+      "kendall": "0.738 ± 0.102",
+      "wilcoxon_p_vs_static85": 1.0
+    },
+    "Lowered Static PageRank (alpha=0.60)": {
+      "summary_line": "Top-1:  84.8% | P@3:  80.8% | NDCG@3: 0.954 | Spearman: 0.874 ± 0.069 | Kendall: 0.755 | p=0.0553",
+      "top1_pct": 84.8,
+      "p_at_3_pct": 80.8,
+      "ndcg_at_3": 0.954,
+      "spearman": "0.874 ± 0.069",
+      "kendall": "0.755 ± 0.089",
+      "wilcoxon_p_vs_static85": 0.05532
+    },
+    "Eigenvector Centrality": {
+      "summary_line": "Top-1:  87.9% | P@3:  74.7% | NDCG@3: 0.937 | Spearman: 0.847 ± 0.063 | Kendall: 0.714 | p=0.0184",
+      "top1_pct": 87.9,
+      "p_at_3_pct": 74.7,
+      "ndcg_at_3": 0.937,
+      "spearman": "0.847 ± 0.063",
+      "kendall": "0.714 ± 0.087",
+      "wilcoxon_p_vs_static85": 0.01842
+    },
+    "Katz Centrality": {
+      "summary_line": "Top-1:  87.9% | P@3:  77.8% | NDCG@3: 0.953 | Spearman: 0.860 ± 0.065 | Kendall: 0.730 | p=0.2958",
+      "top1_pct": 87.9,
+      "p_at_3_pct": 77.8,
+      "ndcg_at_3": 0.953,
+      "spearman": "0.860 ± 0.065",
+      "kendall": "0.730 ± 0.089",
+      "wilcoxon_p_vs_static85": 0.29579
+    },
+    "Weighted Betweenness": {
+      "summary_line": "Top-1:  78.8% | P@3:  77.8% | NDCG@3: 0.929 | Spearman: 0.783 ± 0.158 | Kendall: 0.689 | p=0.0218",
+      "top1_pct": 78.8,
+      "p_at_3_pct": 77.8,
+      "ndcg_at_3": 0.929,
+      "spearman": "0.783 ± 0.158",
+      "kendall": "0.689 ± 0.166",
+      "wilcoxon_p_vs_static85": 0.02184
+    },
+    "Static (0.85) + Volume (Ablation)": {
+      "summary_line": "Top-1:  78.8% | P@3:  86.9% | NDCG@3: 0.967 | Spearman: 0.900 ± 0.055 | Kendall: 0.797 | p=0.0001",
+      "top1_pct": 78.8,
+      "p_at_3_pct": 86.9,
+      "ndcg_at_3": 0.967,
+      "spearman": "0.900 ± 0.055",
+      "kendall": "0.797 ± 0.073",
+      "wilcoxon_p_vs_static85": 0.00013
+    },
+    "Linear Adaptive + Volume (Ablation)": {
+      "summary_line": "Top-1:  81.8% | P@3:  85.9% | NDCG@3: 0.969 | Spearman: 0.908 ± 0.051 | Kendall: 0.806 | p=0.0003",
+      "top1_pct": 81.8,
+      "p_at_3_pct": 85.9,
+      "ndcg_at_3": 0.969,
+      "spearman": "0.908 ± 0.051",
+      "kendall": "0.806 ± 0.069",
+      "wilcoxon_p_vs_static85": 0.0003
+    },
+    "Density-Adaptive (No Volume)": {
+      "summary_line": "Top-1:  87.9% | P@3:  80.8% | NDCG@3: 0.956 | Spearman: 0.876 ± 0.069 | Kendall: 0.758 | p=0.0397",
+      "top1_pct": 87.9,
+      "p_at_3_pct": 80.8,
+      "ndcg_at_3": 0.956,
+      "spearman": "0.876 ± 0.069",
+      "kendall": "0.758 ± 0.088",
+      "wilcoxon_p_vs_static85": 0.03965
+    },
+    "Density-Adaptive PageRank (Proposed)": {
+      "summary_line": "Top-1:  81.8% | P@3:  85.9% | NDCG@3: 0.969 | Spearman: 0.907 ± 0.051 | Kendall: 0.805 | p=0.0003",
+      "top1_pct": 81.8,
+      "p_at_3_pct": 85.9,
+      "ndcg_at_3": 0.969,
+      "spearman": "0.907 ± 0.051",
+      "kendall": "0.805 ± 0.069",
+      "wilcoxon_p_vs_static85": 0.0003
+    }
+  }
+}

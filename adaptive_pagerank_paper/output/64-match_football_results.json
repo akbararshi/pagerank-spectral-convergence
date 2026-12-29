@@ -1,0 +1,268 @@
+{
+  "section_5A_metadata": {
+    "dataset": "2022 FIFA World Cup (StatsBomb Open Data)",
+    "total_matches": 64,
+    "total_team_graphs": 128,
+    "sparse_graphs_count": 32,
+    "dense_graphs_count": 96,
+    "density_split_threshold": 0.35,
+    "observed_density_range": [
+      0.091,
+      0.618
+    ],
+    "observed_density_mean_std": "0.413 ± 0.106",
+    "adaptive_alpha_range": [
+      0.568,
+      0.847
+    ]
+  },
+  "table_1_overall_corpus_results": {
+    "Static PageRank (alpha=0.85)": {
+      "summary_line": "Top-1:  54.7% | P@3:  71.9% | NDCG@3: 0.849 | Spearman: 0.777 ± 0.168 | Kendall: 0.651 | p=1.0000",
+      "top1_pct": 54.7,
+      "p_at_3_pct": 71.9,
+      "ndcg_at_3": 0.849,
+      "spearman": "0.777 ± 0.168",
+      "kendall": "0.651 ± 0.163",
+      "wilcoxon_p_vs_static85": 1.0
+    },
+    "Lowered Static PageRank (alpha=0.60)": {
+      "summary_line": "Top-1:  57.8% | P@3:  72.7% | NDCG@3: 0.870 | Spearman: 0.777 ± 0.152 | Kendall: 0.651 | p=0.8243",
+      "top1_pct": 57.8,
+      "p_at_3_pct": 72.7,
+      "ndcg_at_3": 0.87,
+      "spearman": "0.777 ± 0.152",
+      "kendall": "0.651 ± 0.152",
+      "wilcoxon_p_vs_static85": 0.82435
+    },
+    "Eigenvector Centrality": {
+      "summary_line": "Top-1:  68.0% | P@3:  76.6% | NDCG@3: 0.888 | Spearman: 0.822 ± 0.125 | Kendall: 0.700 | p=0.0040",
+      "top1_pct": 68.0,
+      "p_at_3_pct": 76.6,
+      "ndcg_at_3": 0.888,
+      "spearman": "0.822 ± 0.125",
+      "kendall": "0.700 ± 0.137",
+      "wilcoxon_p_vs_static85": 0.00398
+    },
+    "Katz Centrality": {
+      "summary_line": "Top-1:  68.0% | P@3:  76.8% | NDCG@3: 0.893 | Spearman: 0.830 ± 0.113 | Kendall: 0.707 | p=0.0004",
+      "top1_pct": 68.0,
+      "p_at_3_pct": 76.8,
+      "ndcg_at_3": 0.893,
+      "spearman": "0.830 ± 0.113",
+      "kendall": "0.707 ± 0.128",
+      "wilcoxon_p_vs_static85": 0.00038
+    },
+    "Weighted Betweenness": {
+      "summary_line": "Top-1:  73.4% | P@3:  80.5% | NDCG@3: 0.943 | Spearman: 0.871 ± 0.095 | Kendall: 0.778 | p=0.0000",
+      "top1_pct": 73.4,
+      "p_at_3_pct": 80.5,
+      "ndcg_at_3": 0.943,
+      "spearman": "0.871 ± 0.095",
+      "kendall": "0.778 ± 0.121",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Static (0.85) + Volume (Ablation)": {
+      "summary_line": "Top-1:  70.3% | P@3:  83.1% | NDCG@3: 0.939 | Spearman: 0.886 ± 0.057 | Kendall: 0.771 | p=0.0000",
+      "top1_pct": 70.3,
+      "p_at_3_pct": 83.1,
+      "ndcg_at_3": 0.939,
+      "spearman": "0.886 ± 0.057",
+      "kendall": "0.771 ± 0.085",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Linear Adaptive + Volume (Ablation)": {
+      "summary_line": "Top-1:  71.1% | P@3:  83.3% | NDCG@3: 0.942 | Spearman: 0.889 ± 0.053 | Kendall: 0.775 | p=0.0000",
+      "top1_pct": 71.1,
+      "p_at_3_pct": 83.3,
+      "ndcg_at_3": 0.942,
+      "spearman": "0.889 ± 0.053",
+      "kendall": "0.775 ± 0.083",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Density-Adaptive (No Volume)": {
+      "summary_line": "Top-1:  54.7% | P@3:  71.9% | NDCG@3: 0.849 | Spearman: 0.775 ± 0.164 | Kendall: 0.650 | p=0.1885",
+      "top1_pct": 54.7,
+      "p_at_3_pct": 71.9,
+      "ndcg_at_3": 0.849,
+      "spearman": "0.775 ± 0.164",
+      "kendall": "0.650 ± 0.160",
+      "wilcoxon_p_vs_static85": 0.18846
+    },
+    "Density-Adaptive PageRank (Proposed)": {
+      "summary_line": "Top-1:  71.1% | P@3:  83.3% | NDCG@3: 0.943 | Spearman: 0.888 ± 0.056 | Kendall: 0.774 | p=0.0000",
+      "top1_pct": 71.1,
+      "p_at_3_pct": 83.3,
+      "ndcg_at_3": 0.943,
+      "spearman": "0.888 ± 0.056",
+      "kendall": "0.774 ± 0.085",
+      "wilcoxon_p_vs_static85": 0.0
+    }
+  },
+  "table_2_sparse_regime_results": {
+    "Static PageRank (alpha=0.85)": {
+      "summary_line": "Top-1:  50.0% | P@3:  70.8% | NDCG@3: 0.795 | Spearman: 0.713 ± 0.221 | Kendall: 0.597 | p=1.0000",
+      "top1_pct": 50.0,
+      "p_at_3_pct": 70.8,
+      "ndcg_at_3": 0.795,
+      "spearman": "0.713 ± 0.221",
+      "kendall": "0.597 ± 0.199",
+      "wilcoxon_p_vs_static85": 1.0
+    },
+    "Lowered Static PageRank (alpha=0.60)": {
+      "summary_line": "Top-1:  62.5% | P@3:  71.9% | NDCG@3: 0.849 | Spearman: 0.720 ± 0.197 | Kendall: 0.600 | p=0.5377",
+      "top1_pct": 62.5,
+      "p_at_3_pct": 71.9,
+      "ndcg_at_3": 0.849,
+      "spearman": "0.720 ± 0.197",
+      "kendall": "0.600 ± 0.181",
+      "wilcoxon_p_vs_static85": 0.53771
+    },
+    "Eigenvector Centrality": {
+      "summary_line": "Top-1:  59.4% | P@3:  70.8% | NDCG@3: 0.808 | Spearman: 0.735 ± 0.182 | Kendall: 0.613 | p=0.8531",
+      "top1_pct": 59.4,
+      "p_at_3_pct": 70.8,
+      "ndcg_at_3": 0.808,
+      "spearman": "0.735 ± 0.182",
+      "kendall": "0.613 ± 0.178",
+      "wilcoxon_p_vs_static85": 0.85313
+    },
+    "Katz Centrality": {
+      "summary_line": "Top-1:  59.4% | P@3:  71.9% | NDCG@3: 0.825 | Spearman: 0.754 ± 0.160 | Kendall: 0.629 | p=0.4466",
+      "top1_pct": 59.4,
+      "p_at_3_pct": 71.9,
+      "ndcg_at_3": 0.825,
+      "spearman": "0.754 ± 0.160",
+      "kendall": "0.629 ± 0.160",
+      "wilcoxon_p_vs_static85": 0.44662
+    },
+    "Weighted Betweenness": {
+      "summary_line": "Top-1:  75.0% | P@3:  81.2% | NDCG@3: 0.937 | Spearman: 0.856 ± 0.111 | Kendall: 0.762 | p=0.0001",
+      "top1_pct": 75.0,
+      "p_at_3_pct": 81.2,
+      "ndcg_at_3": 0.937,
+      "spearman": "0.856 ± 0.111",
+      "kendall": "0.762 ± 0.137",
+      "wilcoxon_p_vs_static85": 0.00015
+    },
+    "Static (0.85) + Volume (Ablation)": {
+      "summary_line": "Top-1:  65.6% | P@3:  83.3% | NDCG@3: 0.933 | Spearman: 0.882 ± 0.060 | Kendall: 0.769 | p=0.0000",
+      "top1_pct": 65.6,
+      "p_at_3_pct": 83.3,
+      "ndcg_at_3": 0.933,
+      "spearman": "0.882 ± 0.060",
+      "kendall": "0.769 ± 0.096",
+      "wilcoxon_p_vs_static85": 2e-05
+    },
+    "Linear Adaptive + Volume (Ablation)": {
+      "summary_line": "Top-1:  65.6% | P@3:  81.2% | NDCG@3: 0.927 | Spearman: 0.882 ± 0.057 | Kendall: 0.766 | p=0.0000",
+      "top1_pct": 65.6,
+      "p_at_3_pct": 81.2,
+      "ndcg_at_3": 0.927,
+      "spearman": "0.882 ± 0.057",
+      "kendall": "0.766 ± 0.093",
+      "wilcoxon_p_vs_static85": 4e-05
+    },
+    "Density-Adaptive (No Volume)": {
+      "summary_line": "Top-1:  50.0% | P@3:  70.8% | NDCG@3: 0.795 | Spearman: 0.712 ± 0.221 | Kendall: 0.595 | p=0.6858",
+      "top1_pct": 50.0,
+      "p_at_3_pct": 70.8,
+      "ndcg_at_3": 0.795,
+      "spearman": "0.712 ± 0.221",
+      "kendall": "0.595 ± 0.198",
+      "wilcoxon_p_vs_static85": 0.68583
+    },
+    "Density-Adaptive PageRank (Proposed)": {
+      "summary_line": "Top-1:  65.6% | P@3:  83.3% | NDCG@3: 0.933 | Spearman: 0.884 ± 0.061 | Kendall: 0.770 | p=0.0000",
+      "top1_pct": 65.6,
+      "p_at_3_pct": 83.3,
+      "ndcg_at_3": 0.933,
+      "spearman": "0.884 ± 0.061",
+      "kendall": "0.770 ± 0.096",
+      "wilcoxon_p_vs_static85": 2e-05
+    }
+  },
+  "table_2_dense_regime_results": {
+    "Static PageRank (alpha=0.85)": {
+      "summary_line": "Top-1:  56.2% | P@3:  72.2% | NDCG@3: 0.867 | Spearman: 0.798 ± 0.142 | Kendall: 0.669 | p=1.0000",
+      "top1_pct": 56.2,
+      "p_at_3_pct": 72.2,
+      "ndcg_at_3": 0.867,
+      "spearman": "0.798 ± 0.142",
+      "kendall": "0.669 ± 0.146",
+      "wilcoxon_p_vs_static85": 1.0
+    },
+    "Lowered Static PageRank (alpha=0.60)": {
+      "summary_line": "Top-1:  56.2% | P@3:  72.9% | NDCG@3: 0.878 | Spearman: 0.796 ± 0.129 | Kendall: 0.668 | p=0.5606",
+      "top1_pct": 56.2,
+      "p_at_3_pct": 72.9,
+      "ndcg_at_3": 0.878,
+      "spearman": "0.796 ± 0.129",
+      "kendall": "0.668 ± 0.138",
+      "wilcoxon_p_vs_static85": 0.5606
+    },
+    "Eigenvector Centrality": {
+      "summary_line": "Top-1:  70.8% | P@3:  78.5% | NDCG@3: 0.914 | Spearman: 0.851 ± 0.082 | Kendall: 0.729 | p=0.0005",
+      "top1_pct": 70.8,
+      "p_at_3_pct": 78.5,
+      "ndcg_at_3": 0.914,
+      "spearman": "0.851 ± 0.082",
+      "kendall": "0.729 ± 0.106",
+      "wilcoxon_p_vs_static85": 0.00048
+    },
+    "Katz Centrality": {
+      "summary_line": "Top-1:  70.8% | P@3:  78.5% | NDCG@3: 0.916 | Spearman: 0.855 ± 0.078 | Kendall: 0.733 | p=0.0001",
+      "top1_pct": 70.8,
+      "p_at_3_pct": 78.5,
+      "ndcg_at_3": 0.916,
+      "spearman": "0.855 ± 0.078",
+      "kendall": "0.733 ± 0.104",
+      "wilcoxon_p_vs_static85": 7e-05
+    },
+    "Weighted Betweenness": {
+      "summary_line": "Top-1:  72.9% | P@3:  80.2% | NDCG@3: 0.944 | Spearman: 0.875 ± 0.089 | Kendall: 0.783 | p=0.0000",
+      "top1_pct": 72.9,
+      "p_at_3_pct": 80.2,
+      "ndcg_at_3": 0.944,
+      "spearman": "0.875 ± 0.089",
+      "kendall": "0.783 ± 0.115",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Static (0.85) + Volume (Ablation)": {
+      "summary_line": "Top-1:  71.9% | P@3:  83.0% | NDCG@3: 0.942 | Spearman: 0.887 ± 0.056 | Kendall: 0.772 | p=0.0000",
+      "top1_pct": 71.9,
+      "p_at_3_pct": 83.0,
+      "ndcg_at_3": 0.942,
+      "spearman": "0.887 ± 0.056",
+      "kendall": "0.772 ± 0.082",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Linear Adaptive + Volume (Ablation)": {
+      "summary_line": "Top-1:  72.9% | P@3:  84.0% | NDCG@3: 0.947 | Spearman: 0.891 ± 0.052 | Kendall: 0.778 | p=0.0000",
+      "top1_pct": 72.9,
+      "p_at_3_pct": 84.0,
+      "ndcg_at_3": 0.947,
+      "spearman": "0.891 ± 0.052",
+      "kendall": "0.778 ± 0.080",
+      "wilcoxon_p_vs_static85": 0.0
+    },
+    "Density-Adaptive (No Volume)": {
+      "summary_line": "Top-1:  56.2% | P@3:  72.2% | NDCG@3: 0.868 | Spearman: 0.796 ± 0.135 | Kendall: 0.668 | p=0.2187",
+      "top1_pct": 56.2,
+      "p_at_3_pct": 72.2,
+      "ndcg_at_3": 0.868,
+      "spearman": "0.796 ± 0.135",
+      "kendall": "0.668 ± 0.141",
+      "wilcoxon_p_vs_static85": 0.2187
+    },
+    "Density-Adaptive PageRank (Proposed)": {
+      "summary_line": "Top-1:  72.9% | P@3:  83.3% | NDCG@3: 0.946 | Spearman: 0.890 ± 0.054 | Kendall: 0.776 | p=0.0000",
+      "top1_pct": 72.9,
+      "p_at_3_pct": 83.3,
+      "ndcg_at_3": 0.946,
+      "spearman": "0.890 ± 0.054",
+      "kendall": "0.776 ± 0.081",
+      "wilcoxon_p_vs_static85": 0.0
+    }
+  }
+}

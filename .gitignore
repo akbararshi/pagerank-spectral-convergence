@@ -4,3 +4,8 @@
 v2-dynamic-football-engine
 
 v2-dynamic-football-engine/
+
+v2-dynamic-football-engine/
+.agents/
+.DS_Store
+__pycache__/
