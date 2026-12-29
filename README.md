@@ -1,100 +1,106 @@
-# Beyond 0.85: Adaptive PageRank Architecture for Multi-Agent Flow Networks
-Developed by **Akbar Arshi**
+# Density-Adaptive PageRank
 
+Official implementation and reproducability suite for **Density-Adaptive PageRank**. A low-overhead centrality ranking framework that dynamically scales the random-walk damping parameter using a sigmoid function of edge density, and then scales score by outbound volume. Experiments across 161 football graphs and the C. elegans connectome show that Density-Adaptive PageRank consistently proves to be a highly accurate centrality ranking method that can automatically adapts to different density regimes and requires extremely minimal manual tuning.
 
-Research Paper Pre-Print: https://doi.org/10.5281/zenodo.23840399
+## Overview
 
-## 🚀 Executive Summary
-Traditional graph algorithms (like Google’s baseline PageRank) fail when scaled down to dense, multi-agent sports environments because they suffer from **possession-recycling bias**. They mistake safe, low-risk horizontal passing loops along a defensive backline for true structural prestige. This misallocates mathematical importance away from high-impact vertical playmakers operating in contested central zones.
+Canonical PageRank applies a fixed teleportation constant (\(\alpha = 0.85\)) and normalizes outbound edge weights into row-stochastic transition probabilities, which causes two structural distortions in weighted directed networks:
+1. **Cyclic Trapping in Dense Networks:** High damping factors amplify recurrent passing/signaling triangles in dense graphs (\(\rho > 0.50\)).
+2. **Scale Invariance:** Row normalization discards node outbound interaction volume (\(D_{ii}\)).
 
-To solve this, I designed and engineered an **Adaptive Dynamic PageRank Architecture**. My framework introduces a **Macroscopic Sigmoid Governor** to scale teleportation thresholds dynamically based on real-time edge density, paired with an **Absolute Outbound Volume Weighting Matrix** to isolate true playmaker hubs. Tested against empirical open-play event streams (StatsBomb dataset) from the 2011 UEFA Champions League Final, 2022 FIFA World Cup Quarter-Finals, and 2022 FIFA World Cup Final, this model successfully isolated the team's mastermind nucleus, backed by a modified **Floyd-Warshall node-deletion sequence** proving structural dependency polarity.
-
----
-
-## 🛠️ Project Core Blueprint
-* **Core Innovation:** Formulated a localized logistic decay ceiling ($D_{\text{global}}$) ranging smoothly from 0.50 up to 0.85 to suppress random walk teleportation leaks.
-* **Engineering & Scalability:** Built synthetic graph topologies to stress-test the model's numerical stability up to **N = 5,000 nodes**.
-* **Interdisciplinary Vision:** Planning to bridge sports network redundancy models directly into **network neuroscience** to simulate targeted network collapse configurations in Alzheimer's disease connectomes.
-* **Technical Stack:** Python, NetworkX, NumPy, Pandas, SciPy, Matplotlib, StatsBombPy API.
+Our framework resolves both issues zero-shot without ground-truth supervision:
+\[\alpha(\rho) = \alpha_{\min} + \frac{\alpha_{\max} - \alpha_{\min}}{1 + \exp\big(k(\rho - \rho_0)\big)}, \qquad \mathbf{c} = \mathbf{d}_{\mathrm{out}} \odot \boldsymbol{\pi}\big(\alpha(\rho)\big)\]
+with default hyperparameters \(\alpha_{\min} = 0.50\), \(\alpha_{\max} = 0.85\), \(\rho_0 = 0.50\), and \(k = 12\).
 
 ---
 
-## Technical Specifications
+## Repository Structure
 
-| Dependency Component | Requirement Specification | Purpose within Pipeline |
-| :--- | :--- | :--- |
-| **Python Version** | Python 3.8 or higher | Base runtime environment |
-| **NumPy** | Latest stable release | Matrix vector computations |
-| **Pandas** | Latest stable release | Structured event frame handling |
-| **SciPy** | Latest stable release | Sparse network optimizations |
-| **NetworkX** | Latest stable release | Graph construction and metric extraction |
-| **Matplotlib** | Latest stable release | Visual performance chart rendering |
-| **StatsBombPy** | Latest stable release | Public match event stream access layer |
-
----
-
-## Project Repository Architecture
-
-```
-pagerank-spectral-convergence/             <-- Main Workspace Root
-├── .gitignore                             <-- Git environment exclusion rules
-├── README.md                              <-- Replication documentation
-├── requirements.txt                       <-- Python environment requirements
-├── adaptive-pagerank-networks/            <-- Project Core Directory
-│   ├── adaptive_dynamic_engine/           <-- Runs adaptive damping engine for football scenarios
-│   │   ├── adaptive_football_engine.py    
-│   │   ├── adaptive_main.py               
-│   │   └── adaptive_pagerank.py           <-- Core adaptive pagerank mathematical logic
-│   ├── data/                              <-- Primary network datasets
-│   ├── output/                            <-- Analytical payload dumps
-│   │   ├── adaptive_experiment_results.json
-│   │   ├── barca_passing_network.pdf      
-│   │   ├── experiment_results.json        
-│   │   ├── football_experimental_results.json
-│   │   └── scalability_convergence_curves.pdf
-│   ├── standard_pagerank/                 <-- Core baseline pagerank benchmarks
-│   │   ├── standard_main.py               
-│   │   └── standard_pagerank_engine.py    
-│   ├── simple_graphs.py                   <-- Synthetic topological loop graphs (Star/Spider-trap)
-│   ├── football_experimental_results.py   
-│   ├── generate_plot.py                   
-│   └── reproduce.py                       <-- Master runtime orchestrator script
-└── v2-dynamic-football-engine/            <-- Web Application Layer
-    ├── data/                              
-    │   └── fetcher.py                     <-- Dynamic data retrieval stream pipeline
-    └── engine/                            
-        ├── adaptive_football_engine.py    
-        └── app.py                         <-- Streamlit front-end visualization application
-
+```text
+adaptive_pagerank_paper/
+├── adaptive_pagerank.py              # Core Density-Adaptive PageRank implementation
+├── standard_pagerank.py              # Canonical weighted PageRank baseline
+├── generate_plots.py                 # Generates multiple publication figures (.pdf)
+├── reproduce.py                      # One-command master pipeline for all tables & figures
+├── experiments/
+│   ├── 64-match_football_benchmarks.py    # 2022 FIFA World Cup corpus extraction & benchmarks (prototype)
+│   ├── 33-match_barcelona_benchmarks.py   # 2010/11 FC Barcelona corpus extraction & benchmarks (prototype)
+│   ├── final_football_tables.py           # Final baseline & ablation tables for both football datasets. Includes additional baselines. (Tables II & III)
+│   ├── run_generalizability_test.py       # Cross-domain C. elegans connectome validation (Tables IV & V)
+│   ├── run_perturbation_test.py           # Edge-perturbation boundary stability tests (Table VI)
+│   ├── adaptive_vs._tuned_damping.py      # High-density calibration vs. sparse transfer (Table VII)
+│   ├── parameter_sensitivity.py           # Sigmoid parameter sensitivity tests
+│   └── run_scalability_benchmarks.py      # Convergence & O(|E|) runtime scalability benchmarks
+└── output/                           # Generated tables, metrics, cached graphs, and figures
+    ├── *.md                          # Formatted Markdown result tables (Tables II–VII)
+    ├── *.json                        # Raw unrounded evaluation metrics
+    ├── *.npz                         # Cached adjacency matrices & node-deletion ground truths
+    └── *.pdf                         # Publication-ready vector figures
 ```
 
 ---
 
-## Replication and Execution
+## Installation
 
-To execute the entire simulation matrix, verify system convergence parameters, and regenerate all analytical graph assets from scratch, navigate into the core subdirectory and trigger the orchestrator:
+Clone the repository and install the required Python dependencies (`Python >= 3.9`):
 
 ```bash
-cd adaptive-pagerank-networks
+git clone https://github.com<your-username>/<your-repo-name>.git
+pip install -r requirements.txt
+```
+
+
+---
+
+## Reproducing All Paper Results
+
+To regenerate every Markdown table, raw metric log, and publication figure in `output/` in a single command:
+
+```bash
 python reproduce.py
 ```
 
+By default, `reproduce.py` uses the pre-cached network matrices in `output/*.npz` (`~20–30 seconds` total runtime). If `cached_*.npz` files are absent, the benchmark scripts automatically fetch raw match event logs from [StatsBomb Open Data](https://github.com/hudl/open-data) and connectome edge lists from [OpenWorm](https://raw.githubusercontent.com/openworm/CElegansNeuroML/refs/heads/master/herm_full_edgelist.csv).
+
+### Running Individual Experiments
+
+You can also run any experiment standalone from the repository root:
+
+```bash
+PYTHONPATH=. python experiments/final_football_tables.py
+PYTHONPATH=. python experiments/run_generalizability_test.py
+PYTHONPATH=. python experiments/run_perturbation_test.py
+PYTHONPATH=. python experiments/adaptive_vs._tuned_damping.py
+PYTHONPATH=. python experiments/parameter_sensitivity.py
+PYTHONPATH=. python experiments/run_scalability_benchmarks.py
+python generate_plots.py
+```
+
 ---
 
-## System Processing Workflow
+## Quick Usage
 
-1. **Console Allocation Tables:** The script builds adjacent passing matrices using data streams from the selected matches and prints comparative baseline tables.
-2. **Dynamic Data Tracking:** The system solves the Sigmoid Governor bounds, outputting player shares and dependency rankings directly to `output/football_experimental_results.json`.
-3. **Visualization Generation:** The script triggers the visualization layout layer, exporting performance scalability tracking data to `output/scalability_convergence_curves.pdf`.
+```python
+import numpy as np
+from adaptive_pagerank import adaptive_pagerank
 
-## 🛠️ Reproducibility & Tool Disclosure
+# Weighted directed adjacency matrix A (A[i, j] = edge weight from i to j)
+A = np.array([
+    [0.0, 5.0, 2.0, 0.0],
+    [4.0, 0.0, 6.0, 1.0],
+    [3.0, 5.0, 0.0, 2.0],
+    [0.0, 1.0, 1.0, 0.0],
+])
 
-This repository contains the complete implementation and replication scripts for the associated research paper. 
+scores, alpha_used, rho = adaptive_pagerank(A)
+print(f"Density: {rho:.3f} | Adaptive alpha: {alpha_used:.3f} | Centrality: {scores}")
+```
 
-### Generative AI Use
-* **Scope:** Generative AI tools were utilized strictly for structural scaffolding and workflow optimization within the data orchestration layer.
-* **Target Scripts:** The utility script `generate_plot.py` handles input parsing, OS path validation (`os.path.join`), and initial graph configurations via `matplotlib.pyplot`. These non-analytical operations were assisted by AI to facilitate automated pipeline testing.
-* **Verification:** Every logical construct, exception threshold, and layout output was audited, refactored, and execution-verified by the author. The data processing and analysis results presented in the manuscript are entirely determined by the custom code logic.
-* **v2/app.py (Web Application Layer):** This file was scaffolded using generative AI tools to establish a web application interface designed to demonstrate system scalability. This front-end application layer operates completely independently of the paper's core data-processing pipeline. It does not generate, process, or alter any of the empirical primary research data or figures presented in the manuscript.
+---
+
+> **Note on Reproducibility:** Minor numerical differences (typically in the third decimal place) or variations in wall-clock runtime may occur across different operating systems, BLAS/NumPy linear algebra backends, and random seeds in stochastic perturbation/synthetic benchmarks. All qualitative trends, rankings, and statistical conclusions remain invariant.
+
+
+
 
 
