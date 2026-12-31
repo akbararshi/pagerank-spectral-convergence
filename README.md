@@ -140,7 +140,7 @@ print(f"Adaptive alpha: {alpha_used:.3f} | Centrality: {scores}")
 ```
 
 ---
-
+> **Note on Application:** The framework computes a global edge density valuable tailored to small-to-mid scale graphs rather than extremely large graphs with several areas of varying densities
 > **Note on Reproducibility:** Minor numerical differences (typically in the third decimal place) or variations in wall-clock runtime may occur across different operating systems, BLAS/NumPy linear algebra backends, and random seeds in stochastic perturbation/synthetic benchmarks. All qualitative trends, rankings, and statistical conclusions remain invariant.
 
 
