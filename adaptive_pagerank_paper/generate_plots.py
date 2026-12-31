@@ -76,6 +76,7 @@ def convergence_scalability_curves():
 
     plt.tight_layout()
     plt.savefig("output/convergence_scalability_curves.pdf", bbox_inches="tight")
+    plt.savefig("output/convergence_scalability_curves.png", bbox_inches="tight")
     plt.close(fig)
     print("Saved output/convergence_scalability_curves.pdf")
 
@@ -135,6 +136,7 @@ def generate_sigmoid():
 
     plt.tight_layout()
     pdf_path = os.path.join("output", "sigmoid_curve.pdf")
+    plt.savefig("output/sigmoid_curve.png", bbox_inches="tight")
 
 
     plt.savefig(pdf_path, format="pdf", bbox_inches="tight")

@@ -8,6 +8,7 @@ def adaptive_pagerank(adjacency_matrix, max_loops=500, vector_delta=1e-6, return
     post-iteration outbound volume weighting.
     """
     A = np.array(adjacency_matrix, dtype=float)
+    np.fill_diagonal(A, 0.0)
     n = A.shape[0]
     active_lanes = np.count_nonzero(A)
 
