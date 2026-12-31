@@ -23,6 +23,9 @@ $\alpha_\text{max}=0.85$,
 $k=12$,
 $\rho_0=0.50$.
 
+<img width="1925" height="1235" alt="sigmoid_curve" src="https://github.com/user-attachments/assets/6b3b8a8a-35fc-4e6d-a00b-1a64bd7119d3" />
+
+
 After the random-walk score is calculated, we scale each node's score by its outbound volume using the following formula:
 
 $w_i = v_iD_{ii}$
@@ -49,6 +52,9 @@ Comparison of Spearman rank correlation ($r_s$) against node-deletion efficiency
 | **2010/11 FC Barcelona** (33 graphs) | High density ($\bar{\rho} = 0.604$) | $0.862 \pm 0.073$ | **$0.907 \pm 0.050$** |
 | **C. elegans Connectome** ($N = 419$) | Sparse ($\rho = 0.036$) | $0.328$ | **$0.785$** |
 
+Convergence iterations and wall-clock runtime across sparse ($\rho=0.05$) and dense ($\rho=0.650$) graphs from $N=10$ to $N=5,000$:
+
+<img width="1115" height="1595" alt="convergence_scalability_curves" src="https://github.com/user-attachments/assets/f1fdd33c-fb4c-4334-a3c0-fcac2081b185" />
 
 ## Repository Structure
 
