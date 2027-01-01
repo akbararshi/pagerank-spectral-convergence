@@ -1,6 +1,6 @@
 # Density-Adaptive PageRank
 
-Official implementation and reproducability suite for **Density-Adaptive PageRank**. A low-overhead centrality ranking framework that dynamically scales the random-walk damping parameter using a sigmoid function of edge density, and then scales score by outbound volume. Experiments across 161 football graphs and the C. elegans connectome show that Density-Adaptive PageRank consistently proves to be a highly accurate centrality ranking method that automatically adapts to different density regimes and requires extremely minimal manual tuning. 
+Official implementation and reproducibility suite for **Density-Adaptive PageRank**. A low-overhead centrality ranking framework that dynamically scales the random-walk damping parameter using a sigmoid function of edge density, and then scales score by outbound volume. Experiments across 161 football graphs and the C. elegans connectome show that Density-Adaptive PageRank consistently proves to be a highly accurate centrality ranking method that automatically adapts to different density regimes and requires extremely minimal manual tuning. 
 
 ## Overview
 
@@ -140,7 +140,7 @@ print(f"Adaptive alpha: {alpha_used:.3f} | Centrality: {scores}")
 ```
 
 ---
-> **Note on Application:** The framework computes a global edge density valuable tailored to small-to-mid scale graphs rather than extremely large graphs with several areas of varying densities
+> **Note on Application:** The framework computes a global edge density value tailored to small-to-mid scale graphs rather than extremely large graphs with several areas of varying densities
 > 
 > **Note on Reproducibility:** Minor numerical differences (typically in the third decimal place) or variations in wall-clock runtime may occur across different operating systems, BLAS/NumPy linear algebra backends, and random seeds in stochastic perturbation/synthetic benchmarks. All qualitative trends, rankings, and statistical conclusions remain invariant.
 
